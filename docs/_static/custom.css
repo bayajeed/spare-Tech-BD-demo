@@ -1,0 +1,130 @@
+/* sphinx_rtd_theme in the look of the LFS website (django-lfs.com): colours, fonts, and the sidebar header. */
+@import url("fonts/fonts.css");
+
+:root {
+  --pine: #12332e;
+  --pine-deep: #0f2925;
+  --pine-soft: #4d625c;
+  --sage: #e9eee8;
+  --sage-line: #c9d3cb;
+  --paper: #ffffff;
+  --bolt: #f2c230;
+  --link: #1b6355;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+/* Type */
+body, .wy-body-for-nav, input, button, select, textarea,
+.rst-content .admonition-title, .wy-menu-vertical, .btn {
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4, h5, h6, .rst-content .toctree-wrapper > p.caption, legend {
+  font-family: var(--font-display);
+  color: var(--pine);
+  letter-spacing: -0.01em;
+}
+.rst-content h1 { font-weight: 800; letter-spacing: -0.025em; }
+code, kbd, pre, samp, .rst-content pre, .rst-content code, .rst-content tt, .rst-content .linenodiv pre,
+.rst-content div[class^="highlight"] pre {
+  font-family: var(--font-mono);
+}
+.wy-nav-content { color: var(--pine); }
+.rst-content p, .rst-content li { line-height: 1.65; }
+
+/* Page and content */
+.wy-body-for-nav, .wy-nav-content-wrap { background: var(--sage); }
+.wy-nav-content { background: var(--paper); max-width: 860px; }
+
+/* Links */
+a, a:visited { color: var(--link); }
+a:hover { color: var(--pine); }
+.rst-content a:not(.headerlink):not(.btn) { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--bolt); outline-offset: 2px; }
+
+/* Inline code and code blocks */
+.rst-content code.literal, .rst-content tt.literal {
+  color: var(--pine); background: #eef2ed; border: 1px solid var(--sage-line); border-radius: 3px; padding: 1px 5px;
+}
+.rst-content div[class^="highlight"] { border: 1px solid var(--sage-line); border-radius: 6px; }
+.highlight { background: #f6f8f5; }
+
+/* Admonitions */
+.rst-content .note, .rst-content .seealso, .rst-content .hint, .rst-content .tip { background: #eef3ef; }
+.rst-content .note .admonition-title, .rst-content .seealso .admonition-title,
+.rst-content .hint .admonition-title, .rst-content .tip .admonition-title { background: var(--pine); color: var(--sage); }
+.rst-content .warning, .rst-content .caution, .rst-content .attention, .rst-content .important { background: #fbf5e0; }
+.rst-content .warning .admonition-title, .rst-content .caution .admonition-title,
+.rst-content .attention .admonition-title, .rst-content .important .admonition-title { background: #c9961a; color: var(--pine-deep); }
+
+/* Tables */
+.rst-content table.docutils { border: 1px solid var(--sage-line); }
+.rst-content table.docutils thead th { background: #eef2ed; border-color: var(--sage-line); }
+.rst-content table.docutils td { border-color: var(--sage-line); }
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td { background: #f7f9f6; }
+
+/* Sidebar */
+.wy-nav-side { background: var(--pine-deep); }
+.wy-side-nav-search { background: var(--pine) !important; padding: 18px 16px 16px; text-align: left; }
+.lfs-brand { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--sage) !important; text-decoration: none; }
+.lfs-brand:hover { background: transparent !important; }
+.lfs-bolt { width: 22px; height: 22px; fill: var(--bolt); stroke: var(--pine-deep); stroke-width: 1.4; stroke-linejoin: round; }
+.lfs-brand-name { font: 800 1.45rem/1 var(--font-display); letter-spacing: -0.02em; }
+.lfs-brand-docs { flex-basis: 100%; font-size: 0.85rem; color: #c3d0c8; margin-top: 4px; }
+.lfs-site-link { display: inline-block; margin: 6px 0 12px; font-size: 0.85rem; color: var(--bolt) !important; }
+.wy-side-nav-search input[type="text"] { border: 1px solid transparent; border-radius: 999px; padding: 6px 14px; box-shadow: none; }
+.wy-side-nav-search input[type="text"]:focus { border-color: var(--bolt); }
+
+.wy-menu-vertical header, .wy-menu-vertical p.caption {
+  color: var(--bolt); font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+  text-transform: none; letter-spacing: 0; margin-top: 18px;
+}
+/* Each caption starts a section of the sidebar (Introduction, Concepts, Management Interface, ...).
+   1.4562rem = the links' left padding (1.618em at 90%), so captions and links line up. */
+.wy-menu-vertical p.caption {
+  font-size: 1.05rem; height: auto; line-height: 1.3; white-space: normal;
+  margin: 22px 0 8px; padding: 14px 1.4562rem 6px; border-top: 1px solid rgba(233, 238, 232, 0.18);
+}
+.wy-menu-vertical a { color: #c3d0c8; }
+.wy-menu-vertical a:hover { background: rgba(233, 238, 232, 0.08); color: var(--paper); }
+.wy-menu-vertical li.current { background: var(--sage); }
+.wy-menu-vertical li.current > a, .wy-menu-vertical li.on a {
+  background: var(--paper); color: var(--pine); border: none; font-weight: 600;
+}
+.wy-menu-vertical li.current a { color: var(--pine-soft); border-right: none; }
+.wy-menu-vertical li.current a:hover { background: #dfe6e0; color: var(--pine); }
+.wy-menu-vertical li.toctree-l2.current > a, .wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a { background: #eef2ed; }
+.wy-menu-vertical li.toctree-l3.current > a, .wy-menu-vertical li.toctree-l3.current li.toctree-l4 > a { background: #e4eae3; }
+
+/* Mobile top bar */
+.wy-nav-top { background: var(--pine); }
+.wy-nav-top a { color: var(--sage); font-family: var(--font-display); }
+
+/* Footer and buttons */
+footer { color: var(--pine-soft); }
+.btn-neutral { background: var(--sage) !important; color: var(--pine) !important; border-radius: 999px; box-shadow: none; }
+.btn-neutral:hover { background: var(--pine) !important; color: var(--sage) !important; }
+
+/* Links back to the website: next to the breadcrumbs and in the footer */
+.wy-breadcrumbs-aside.lfs-backlink { margin-left: 16px; }
+.wy-breadcrumbs-aside.lfs-backlink a { font-weight: 600; color: var(--pine); }
+.wy-breadcrumbs-aside.lfs-language-switch { display: flex; gap: 8px; margin-left: 16px; }
+.lfs-language-switch span[aria-current] { font-weight: 600; }
+.lfs-footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; }
+
+/* The tabs of a management page (sections marked ".. rst-class:: lfs-tab"): a dark bar with an accent, so they stand
+   out from the headings inside a tab. */
+.rst-content section.lfs-tab { margin-top: 2.5rem; }
+.rst-content section.lfs-tab > h1,
+.rst-content section.lfs-tab > h2,
+.rst-content section.lfs-tab > h3 {
+  background: var(--pine);
+  color: var(--paper);
+  border-left: 6px solid var(--bolt);
+  border-radius: 6px;
+  padding: 0.45em 0.8em;
+}
+.rst-content section.lfs-tab > h1 .headerlink,
+.rst-content section.lfs-tab > h2 .headerlink,
+.rst-content section.lfs-tab > h3 .headerlink { color: var(--sage); }

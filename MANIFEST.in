@@ -1,0 +1,14 @@
+include README.rst LICENSE.txt CREDITS.txt HISTORY.txt
+recursive-include src/lfs/cookie_consent/static *
+recursive-include src/lfs/cookie_consent/templates *
+recursive-include src/lfs/core/fixtures *
+recursive-include src/lfs/core/locale *
+recursive-include src/lfs/manage/static *
+recursive-include src/lfs/manage/templates *
+recursive-include src/lfs/theme/locale *
+recursive-include src/lfs/theme/static *
+recursive-include src/lfs/theme/templates *
+recursive-include src/lfs/utils/data *
+global-exclude __pycache__ *.py[co] .DS_Store
+prune src/lfs/manage/node_modules
+prune src/lfs/theme/node_modules

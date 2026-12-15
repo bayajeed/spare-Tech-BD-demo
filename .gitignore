@@ -1,0 +1,36 @@
+lfs.db
+.installed.cfg
+*.pyc
+*.pyo
+*.DS_Store
+*develop-eggs/
+*.egg-info/
+*eggs/
+*parts/
+*bin/
+!/bin/
+*downloads/
+*sitestatic/
+/media/
+.idea/
+*build/
+*dist/
+*build/
+*docs/_build/
+# TinyMCE ships a "media" plugin; keep it even when a global ignore excludes media folders.
+!/src/lfs/manage/static/lfs/manage/vendor/tinymce/plugins/media/
+/.claude/worktrees/
+/.claude/skills/test-cleanup
+
+# Coverage
+.coverage
+.coverage.*
+coverage.json
+
+# Compiled translations of the docs; Sphinx builds them from the .po files during the German build.
+docs/locale/**/*.mo
+
+# The sandbox's database and files (bin/setup, bin/run).
+/sandbox/db.sqlite3
+/sandbox/media/
+/sandbox/static/

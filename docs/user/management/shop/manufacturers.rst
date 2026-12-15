@@ -1,0 +1,154 @@
+.. index:: Manufacturer
+
+.. _manufacturers_management:
+
+=============
+Manufacturers
+=============
+
+This section describes the management interface for manufacturers (``Shop / Manufacturers``).
+
+On the left are all manufacturers (searchable by name), on the right the selected manufacturer with its tabs.
+
+Site Actions
+============
+
+Add Manufacturer
+    Opens a dialog to add a manufacturer with its ``Name`` and ``Slug``. The slug is filled from the name while you
+    type it; once you change the slug yourself, it stays as you wrote it.
+
+Delete Manufacturer
+    Deletes the selected manufacturer, after a confirmation. Its products stay; they just have no manufacturer
+    any more.
+
+View Manufacturer
+    Opens the manufacturer's page in the shop.
+
+.. _manufacturers_management_tabs:
+
+Tabs
+====
+
+A manufacturer has these tabs, from left to right:
+
+* :ref:`Data <manufacturers_management_data>`
+* :ref:`Products <manufacturers_management_products>`
+* :ref:`SEO <manufacturers_management_seo>`
+* :ref:`Portlets <manufacturers_management_portlets>`
+
+.. _manufacturers_management_data:
+
+.. rst-class:: lfs-tab
+
+Data tab
+--------
+
+.. image:: /images/manage_manufacturer_data.png
+   :alt: The Data tab of a manufacturer
+
+Name
+    The name of the manufacturer.
+
+Slug
+    The unique last part of the manufacturer's URL.
+
+Short description
+    A short description, displayed in the list of all manufacturers.
+
+Description
+    The detailed description, displayed on the manufacturer's page.
+
+Image
+    The logo of the manufacturer. Drop an image file on the upload area or click it to choose one; it is stored with
+    ``Save``. Check ``Delete image`` beside the ``Current Image`` to remove it.
+
+As soon as you change a field, ``Save`` and ``Cancel`` appear at the bottom of the screen: ``Save`` saves the
+changes, ``Cancel`` discards them.
+
+.. _manufacturers_management_products:
+
+.. rst-class:: lfs-tab
+
+Products tab
+------------
+
+.. image:: /images/manage_manufacturer_products.png
+   :alt: The Products tab of a manufacturer: the products on the left, the products of the manufacturer on the right
+
+This tab gives products the manufacturer and takes it from them: the products on the left, the products of the
+manufacturer on the right. The ``Manufacturer`` field on the :ref:`Data tab of a product <products_management_data>`
+does the same for one product. A product has at most one manufacturer.
+
+Select products
+    Click a row to select it. Ctrl+click (Cmd+click on a Mac) adds a row to the selection or removes it from it;
+    Shift+click selects all rows from the row clicked last to this one. A double click on a row opens the product.
+
+Add products
+    In the section ``Products`` (searchable by name or SKU, filtered by a category, which can be searched by name, and,
+    with ``Only active products``, which is on at first, limited to active products; more products load as you scroll
+    down) select the products and drag them into the products of the manufacturer on the right, which are marked as
+    the place to drop them. They go to the top, marked ``New``. A product that has another manufacturer shows it below
+    its name; saving moves it to this manufacturer. Before such a product is saved, a dialog lists the products that
+    change their manufacturer, each with the one it has now: ``Save`` moves them, ``Cancel`` goes back to the page
+    with the changes still unsaved. Variants are not offered: the shop shows a variant with the
+    manufacturer of its product.
+
+Remove products
+    Select products in ``Products of this manufacturer`` and drag them to the products on the left. They go to the
+    top of the products, marked ``Will be removed``; saving leaves them without manufacturer.
+
+Products of this manufacturer
+    The list is sorted by name. More products load as you scroll down, and the search above the list finds them by
+    name or SKU.
+
+Save
+    Changes take effect only with ``Save``, which appears at the bottom as soon as something has changed; ``Cancel``
+    brings back the stored products. Searching and scrolling either list keeps unsaved changes. Saving changes only
+    the products you moved, also when not all products of the manufacturer have been loaded.
+
+.. _manufacturers_management_seo:
+
+.. rst-class:: lfs-tab
+
+SEO tab
+-------
+
+.. image:: /images/manage_manufacturer_seo.png
+   :alt: The SEO tab of a manufacturer
+
+This tab is used to optimize the manufacturer's page for search engines. As soon as you change a field, ``Save`` and
+``Cancel`` appear at the bottom of the screen: ``Save`` saves the changes, ``Cancel`` discards them.
+
+Meta title
+    Displayed in the title tag of the manufacturer's page. The default is ``<name>``, the name of the manufacturer.
+
+Meta description
+    Displayed in the meta description tag of the manufacturer's page.
+
+Meta keywords
+    Displayed in the meta keywords tag of the manufacturer's page.
+
+.. note::
+
+    You can use these placeholders in the fields:
+
+    <name>
+        The name of the manufacturer.
+
+    <short-description>
+        The short description of the manufacturer (only in meta keywords and meta description).
+
+.. _manufacturers_management_portlets:
+
+.. rst-class:: lfs-tab
+
+Portlets tab
+------------
+
+.. image:: /images/manage_manufacturer_portlets.png
+   :alt: The Portlets tab of a manufacturer
+
+This tab is used to assign :term:`portlets` to the manufacturer's page. Unlike categories, products and pages it
+has no ``Blocked parent slots``.
+
+To add, edit, delete and sort portlets see :ref:`Managing portlets <portlets_concepts_manage>`.

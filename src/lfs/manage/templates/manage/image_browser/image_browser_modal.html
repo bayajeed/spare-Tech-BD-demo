@@ -1,0 +1,98 @@
+{% load i18n static %}
+
+<link rel="stylesheet" href="{% static 'lfs/manage/css/image_browser.css' %}">
+
+<div class="modal fade" id="imageBrowserModal" tabindex="-1" aria-labelledby="imageBrowserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen-lg-down modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageBrowserModalLabel">{% trans "Select Image" %}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+            </div>
+            <div class="modal-body">
+                <div class="search-container mb-3">
+                    <div class="d-flex gap-3">
+                        <div class="flex-grow-1">
+                            <form hx-get="{% url 'tinymce_image_browser' %}" 
+                                  hx-target="#imageContainer" 
+                                  hx-trigger="keyup from:#searchInput delay:300ms, submit">
+                                <div class="input-group">
+                                    <input type="text" 
+                                           id="searchInput" 
+                                           name="q" 
+                                           class="form-control" 
+                                           placeholder="{% trans 'Search images...' %}"
+                                           value="{{ query|default:'' }}">
+                                    <button class="btn btn-outline-secondary" type="submit">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <button class="btn btn-primary" id="insertBtn" disabled>
+                            <i class="bi bi-check-circle"></i> {% trans "Insert" %}
+                        </button>
+                    </div>
+                </div>
+
+                <div id="imageContainer" 
+                     hx-get="{% url 'tinymce_image_browser' %}" 
+                     hx-trigger="load"
+                     hx-indicator="#loadingIndicator">
+                    <div id="loadingIndicator" class="htmx-indicator text-center py-5">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">{% trans "Loading..." %}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Prevent multiple initialization
+        if (window.TinyMCEImageBrowserInitialized) return;
+        window.TinyMCEImageBrowserInitialized = true;
+        
+        let selectedImage = null;
+        
+        // Handle image selection via event delegation
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.image-card');
+            if (card) {
+                document.querySelectorAll('.image-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedImage = {
+                    url: card.dataset.imageUrl,
+                    title: card.dataset.imageTitle
+                };
+                document.getElementById('insertBtn').disabled = false;
+            }
+        });
+        
+        // Handle insert button
+        document.getElementById('insertBtn').addEventListener('click', () => {
+            if (!selectedImage) return;
+            
+            if (window.tinymceImageCallback) {
+                window.tinymceImageCallback(selectedImage.url, {
+                    title: selectedImage.title,
+                    alt: selectedImage.title
+                });
+            }
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('imageBrowserModal'));
+            if (modal) modal.hide();
+        });
+        
+        // Reset when modal is shown
+        document.getElementById('imageBrowserModal').addEventListener('show.bs.modal', () => {
+            selectedImage = null;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('insertBtn').disabled = true;
+            document.querySelectorAll('.image-card').forEach(c => c.classList.remove('selected'));
+        });
+    })();
+</script>

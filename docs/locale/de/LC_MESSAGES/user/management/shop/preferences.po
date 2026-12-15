@@ -1,0 +1,633 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2009-2026, Kai Diefenbach, et al.
+# This file is distributed under the same license as the django-lfs package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-lfs 1.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 12:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: django-lfs\n"
+"Language: de\n"
+"Language-Team: German\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Preferences"
+msgstr "Einstellungen"
+
+msgid ""
+"This section describes the preferences of the shop (``Shop / "
+"Preferences``)."
+msgstr ""
+"Dieser Abschnitt beschreibt die Einstellungen des Shops (``Shop / "
+"Einstellungen``)."
+
+msgid "Tabs"
+msgstr "Tabs"
+
+msgid "The preferences have these tabs, from left to right:"
+msgstr "Die Einstellungen haben diese Tabs, von links nach rechts:"
+
+msgid ":ref:`Data <preferences_shop>`"
+msgstr ":ref:`Daten <preferences_shop>`"
+
+msgid ":ref:`Default Values <preferences_default_values>`"
+msgstr ":ref:`Standardwerte <preferences_default_values>`"
+
+msgid ":ref:`Order Numbers <preferences_order_numbers>`"
+msgstr ":ref:`Bestellnummern <preferences_order_numbers>`"
+
+msgid ":ref:`SEO <preferences_seo>`"
+msgstr ":ref:`SEO <preferences_seo>`"
+
+msgid ":ref:`Portlets <preferences_portlets>`"
+msgstr ":ref:`Portlets <preferences_portlets>`"
+
+msgid ":ref:`Units <preferences_units>`"
+msgstr ":ref:`Einheiten <preferences_units>`"
+
+msgid "``Carousel``, only with the add-on :doc:`lfs-carousel </addons/carousel>`"
+msgstr "``Karussell``, nur mit dem Add-on :doc:`lfs-carousel </addons/carousel>`"
+
+msgid ""
+"On all tabs, ``Save`` and ``Cancel`` appear at the bottom of the screen "
+"as soon as you change a field: ``Save`` saves the changes, ``Cancel`` "
+"discards them."
+msgstr ""
+"In allen Tabs erscheinen unten am Bildschirm ``Speichern`` und "
+"``Abbrechen``, sobald Sie ein Feld ändern: ``Speichern`` speichert die "
+"Änderungen, ``Abbrechen`` verwirft sie."
+
+msgid "Data tab"
+msgstr "Tab Daten"
+
+msgid "The Data tab of the shop preferences"
+msgstr "Der Tab Daten der Shop-Einstellungen"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"The name of the shop. It is part of the title of every page and therefore"
+" important for search engines."
+msgstr ""
+"Der Name des Shops. Er ist Teil des Titels jeder Seite und deshalb "
+"wichtig für Suchmaschinen."
+
+msgid "Shop owner"
+msgstr "Shopbetreiber"
+
+msgid "The owner of the shop, used in several places, e.g. on the thank-you page."
+msgstr ""
+"Der Betreiber des Shops; er wird an mehreren Stellen verwendet, zum "
+"Beispiel auf der Dankeseite."
+
+msgid "City"
+msgstr "Stadt"
+
+msgid ""
+"Where the shop is, such as ``Seligenstadt``. The greeting on the "
+":ref:`dashboard <dashboard_management>` shows the weather there; leave it"
+" empty to show no weather."
+msgstr ""
+"Wo der Shop ist, etwa ``Seligenstadt``. Die Begrüßung im :ref:`Dashboard "
+"<dashboard_management>` zeigt das Wetter dort; lassen Sie das Feld leer, "
+"wird kein Wetter angezeigt."
+
+msgid "E-Mails"
+msgstr "E-Mails"
+
+msgid "From e-mail address"
+msgstr "E-Mail-Adresse Absender"
+
+msgid "The sender of all e-mails the shop sends."
+msgstr "Der Absender aller E-Mails, die der Shop versendet."
+
+msgid "Notification email addresses"
+msgstr "E-Mail-Adressen Benachrichtigungen"
+
+msgid ""
+"The addresses that get the notifications of the shop, e.g. about new "
+"orders, and the messages of the contact form. Separate several addresses "
+"by commas or line breaks. Without one, the contact form sends no message "
+"and asks the visitor to contact the shop another way."
+msgstr ""
+"Die Adressen, die die Benachrichtigungen des Shops erhalten, zum Beispiel"
+" über neue Bestellungen, und die Nachrichten des Kontaktformulars. "
+"Trennen Sie mehrere Adressen durch Kommas oder Zeilenumbrüche. Ohne eine "
+"Adresse sendet das Kontaktformular keine Nachricht und bittet den "
+"Besucher, den Shop auf anderem Weg zu kontaktieren."
+
+msgid "Checkout"
+msgstr "Zur Kasse"
+
+msgid "Checkout type"
+msgstr "Checkouttyp"
+
+msgid "Anonymous and Authenticated"
+msgstr "Anonym und authentifiziert"
+
+msgid "The customer can register and log in, or check out without registering."
+msgstr ""
+"Der Kunde kann sich registrieren und anmelden oder ohne Registrierung "
+"bestellen."
+
+msgid "Anonymous only"
+msgstr "Nur anonym"
+
+msgid "Customers check out without registering."
+msgstr "Kunden bestellen ohne Registrierung."
+
+msgid "Authenticated only"
+msgstr "Nur authentifiziert"
+
+msgid "Customers have to register and log in to check out."
+msgstr "Kunden müssen sich registrieren und anmelden, um zu bestellen."
+
+msgid "Confirm TOC"
+msgstr "AGB Bestätigung"
+
+msgid ""
+"If checked, customers have to confirm the terms and conditions of the "
+"shop to check out."
+msgstr ""
+"Ist dies angehakt, müssen Kunden die Allgemeinen Geschäftsbedingungen des"
+" Shops bestätigen, um zu bestellen."
+
+msgid "Back-in-stock notifications"
+msgstr "Benachrichtigungen bei Lieferbarkeit"
+
+msgid ""
+"If checked (the default), a product that is not deliverable shows a form "
+"instead of the cart button: customers leave their e-mail address and get "
+"one mail when the product is deliverable again (see "
+":ref:`back_in_stock_management`). Uncheck it to remove the form; no mail "
+"goes out then, and the stored notifications wait until you check it "
+"again."
+msgstr ""
+"Wenn angehakt (Standard), zeigt ein nicht lieferbares Produkt statt des "
+"Warenkorb-Buttons ein Formular: Kunden hinterlassen ihre E-Mail-Adresse "
+"und erhalten eine E-Mail, sobald das Produkt wieder lieferbar ist (siehe "
+":ref:`back_in_stock_management`). Entfernen Sie den Haken, um das "
+"Formular auszublenden; dann geht keine E-Mail hinaus, und die "
+"gespeicherten Benachrichtigungen warten, bis Sie ihn wieder setzen."
+
+msgid "Privacy policy page"
+msgstr "Seite mit der Datenschutzerklärung"
+
+msgid ""
+"Path or URL of the page with your privacy policy, e.g. "
+"``/page/datenschutz/``. The back-in-stock form links to it; leave it "
+"empty to show no link."
+msgstr ""
+"Pfad oder URL der Seite mit Ihrer Datenschutzerklärung, z. B. "
+"``/page/datenschutz/``. Das Formular für Benachrichtigungen bei "
+"Lieferbarkeit verlinkt darauf; lassen Sie das Feld leer, um keinen Link "
+"zu zeigen."
+
+msgid "Rating mails"
+msgstr "Bewertungsmails"
+
+msgid "Rating mail order states"
+msgstr "Status für Bewertungsmails"
+
+msgid ""
+"The order states whose orders get a :ref:`rating mail "
+"<rating_mails_management>`; ``Closed`` by default. Choose ``Sent`` too if"
+" your orders often stay sent. With no state chosen, no rating mails are "
+"sent."
+msgstr ""
+"Die Bestellstatus, deren Bestellungen eine :ref:`Bewertungsmail "
+"<rating_mails_management>` erhalten; standardmäßig ``Geschlossen``. "
+"Wählen Sie auch ``Versendet``, wenn Ihre Bestellungen oft auf versendet "
+"bleiben. Ist kein Status gewählt, gehen keine Bewertungsmails raus."
+
+msgid "Rating mail delay (days)"
+msgstr "Wartezeit für Bewertungsmails (Tage)"
+
+msgid ""
+"The days after an order's last change of state until it is due for a "
+"rating mail; 14 by default."
+msgstr ""
+"Die Tage nach der letzten Statusänderung einer Bestellung, bis sie für "
+"eine Bewertungsmail fällig ist; standardmäßig 14."
+
+msgid "Rating mail maximum age (days)"
+msgstr "Höchstalter für Bewertungsmails (Tage)"
+
+msgid ""
+"Orders whose state changed longer ago than this many days get no rating "
+"mail; 60 by default. It must be longer than the delay."
+msgstr ""
+"Bestellungen, deren Status sich vor mehr als so vielen Tagen geändert "
+"hat, erhalten keine Bewertungsmail; standardmäßig 60. Es muss länger als "
+"die Wartezeit sein."
+
+msgid "Google"
+msgstr "Google"
+
+msgid "Google Analytics ID"
+msgstr "Google Analytics ID"
+
+msgid "The Google Analytics ID of the shop."
+msgstr "Die Google-Analytics-ID des Shops."
+
+msgid "Google Analytics Site Tracking"
+msgstr "Google Analytics Site Tracking"
+
+msgid "If checked, the shop is tracked with Google Analytics."
+msgstr "Ist dies angehakt, wird der Shop mit Google Analytics erfasst."
+
+msgid "Google Analytics E-Commerce Tracking"
+msgstr "Google Analytics E-Commerce Tracking"
+
+msgid ""
+"If checked, orders are tracked with the e-commerce feature of Google "
+"Analytics."
+msgstr ""
+"Ist dies angehakt, werden Bestellungen mit der E-Commerce-Funktion von "
+"Google Analytics erfasst."
+
+msgid ""
+"The default theme does not use these fields: they take effect only in a "
+"theme that includes the template tags ``google_analytics_tracking`` and "
+"``google_analytics_ecommerce`` (from ``lfs_tags``). For Google Tag "
+"Manager use the add-on lfs-gtm, which brings up LFS's cookie consent "
+"banner."
+msgstr ""
+"Das Standard-Theme verwendet diese Felder nicht: Sie wirken nur in einem "
+"Theme, das die Template-Tags ``google_analytics_tracking`` und "
+"``google_analytics_ecommerce`` (aus ``lfs_tags``) einbindet. Für den "
+"Google Tag Manager verwenden Sie das Add-on lfs-gtm, das das Cookie-"
+"Banner von LFS einblendet."
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "The description of the shop, displayed on the start page."
+msgstr "Die Beschreibung des Shops, die auf der Startseite angezeigt wird."
+
+msgid "Image"
+msgstr "Bild"
+
+msgid ""
+"The image of the shop. Drop an image file on the upload area or click it "
+"to choose one; it is stored with ``Save``."
+msgstr ""
+"Das Bild des Shops. Ziehen Sie eine Bilddatei auf den Upload-Bereich oder"
+" klicken Sie darauf, um eine auszuwählen; gespeichert wird sie mit "
+"``Speichern``."
+
+msgid "Static block"
+msgstr "Statischer Block"
+
+msgid ""
+"A :doc:`static block </user/management/html/static_block>` displayed on "
+"the start page."
+msgstr ""
+"Ein :doc:`statischer Block </user/management/html/static_block>`, der auf"
+" der Startseite angezeigt wird."
+
+msgid "Default Values tab"
+msgstr "Tab Standardwerte"
+
+msgid "The Default Values tab of the shop preferences"
+msgstr "Der Tab Standardwerte der Shop-Einstellungen"
+
+msgid "Price calculator"
+msgstr "Preiskalkulator"
+
+msgid "The price calculator of all products that do not select one themselves."
+msgstr "Der Preiskalkulator aller Produkte, die nicht selbst einen auswählen."
+
+msgid "Delivery time"
+msgstr "Lieferzeit"
+
+msgid "The delivery time used when none can be calculated for a product."
+msgstr ""
+"Die Lieferzeit, die verwendet wird, wenn sich für ein Produkt keine "
+"berechnen lässt."
+
+msgid "Shipping costs page"
+msgstr "Seite mit den Versandkosten"
+
+msgid ""
+"The :doc:`page </user/management/html/page>` about the shipping costs. "
+"The note ``*inc. VAT`` (or ``*exc. VAT``) below the prices on category "
+"pages, in the search results and on the product page links to it; without"
+" a page the note is plain text. Choose an active page, as customers "
+"cannot open an inactive one."
+msgstr ""
+"Die :doc:`Seite </user/management/html/page>` mit den Versandkosten. Der "
+"Hinweis ``*inkl. MwSt. zzgl. Versand`` (bzw. ``*exkl. MwSt. zzgl. "
+"Versand``) unter den Preisen auf Kategorieseiten, in den Suchergebnissen "
+"und auf der Produktseite verlinkt auf sie; ohne Seite ist der Hinweis "
+"reiner Text. Wählen Sie eine aktive Seite, denn eine inaktive können "
+"Kunden nicht öffnen."
+
+msgid "Countries"
+msgstr "Länder"
+
+msgid "Default shipping country"
+msgstr "Standard Lieferland"
+
+msgid ""
+"Preselected in addresses. It is used to calculate the shipping costs as "
+"long as the customer has not selected a country."
+msgstr ""
+"In Adressen vorausgewählt. Mit ihm werden die Versandkosten berechnet, "
+"solange der Kunde kein Land gewählt hat."
+
+msgid "Invoice countries"
+msgstr "Länder Rechnungsadresse"
+
+msgid ""
+"The countries customers can select in the invoice address: check each "
+"one. A long list scrolls."
+msgstr ""
+"Die Länder, die Kunden in der Rechnungsadresse wählen können: jedes "
+"ankreuzen. Eine lange Liste scrollt."
+
+msgid "Shipping countries"
+msgstr "Länder Lieferadresse"
+
+msgid ""
+"The countries customers can select in the shipping address: check each "
+"one. A long list scrolls."
+msgstr ""
+"Die Länder, die Kunden in der Lieferadresse wählen können: jedes "
+"ankreuzen. Eine lange Liste scrollt."
+
+msgid ""
+"The lists offer the countries in the database; add more in Django's admin"
+" under ``Core / Countries`` (see :doc:`/introduction/getting_started`)."
+msgstr ""
+"Die Listen bieten die Länder aus der Datenbank an; weitere fügen Sie in "
+"der Django-Admin unter ``Core / Countries`` hinzu (siehe "
+":doc:`/introduction/getting_started`)."
+
+msgid "Returns"
+msgstr "Rückgabe"
+
+msgid ""
+"LFS writes the return policy into the structured data (schema.org "
+"``MerchantReturnPolicy``) of every product, so search engines can show "
+"it, but only once the ``Return policy page`` is set: until then LFS makes"
+" no statement about returns. Check the other fields before you set the "
+"page; their defaults are 14 days and free return."
+msgstr ""
+"LFS schreibt die Rückgaberichtlinie in die strukturierten Daten "
+"(schema.org ``MerchantReturnPolicy``) jedes Produkts, damit Suchmaschinen"
+" sie anzeigen können – aber erst, wenn die ``Seite mit der "
+"Widerrufsbelehrung`` gesetzt ist: Bis dahin macht LFS keine Angaben zur "
+"Rückgabe. Prüfen Sie die anderen Felder, bevor Sie die Seite setzen; ihre"
+" Standardwerte sind 14 Tage und kostenlose Rücksendung."
+
+msgid "Return days"
+msgstr "Rückgabefrist in Tagen"
+
+msgid "The days a customer has to return a product; ``0`` means no returns."
+msgstr ""
+"Die Tage, die ein Kunde Zeit hat, ein Produkt zurückzugeben; ``0`` "
+"bedeutet keine Rückgabe."
+
+msgid "Return fees"
+msgstr "Rücksendekosten"
+
+msgid "``Free return`` or ``Customer pays the return``."
+msgstr "``Kostenlose Rücksendung`` oder ``Kunde trägt die Rücksendekosten``."
+
+msgid "Return method"
+msgstr "Rückgabeweg"
+
+msgid "``By mail`` or ``In store``."
+msgstr "``Per Post`` oder ``Im Laden``."
+
+msgid "Return policy page"
+msgstr "Seite mit der Widerrufsbelehrung"
+
+msgid ""
+"Path or URL of the page with the return policy, e.g. ``/page/return-"
+"policy/``. Without it the shop publishes no return policy."
+msgstr ""
+"Pfad oder URL der Seite mit der Widerrufsbelehrung, zum Beispiel ``/page"
+"/return-policy/``. Ohne sie veröffentlicht der Shop keine "
+"Rückgaberichtlinie."
+
+msgid "Order Numbers tab"
+msgstr "Tab Bestellnummern"
+
+msgid "The Order Numbers tab of the preferences"
+msgstr "Der Tab Bestellnummern der Shop-Einstellungen"
+
+msgid "Last Order Number"
+msgstr "Letzte Bestellnummer"
+
+#, python-format
+msgid ""
+"The number of the last order. The next order gets this number plus one. "
+"Saving changes this number only when you edited it, so orders placed "
+"while the tab is open keep their numbers. If an order was placed after "
+"you opened the tab, a changed number is not saved and you are asked to "
+"check it again. A number is refused if the next order number it gives "
+"already belongs to an order; to start again at 1, e.g. in a new year, "
+"change the format as well (``2027-%05d``)."
+msgstr ""
+"Die Nummer der letzten Bestellung. Die nächste Bestellung erhält diese "
+"Nummer plus eins. Beim Speichern ändert sich diese Nummer nur, wenn Sie "
+"sie bearbeitet haben, so dass Bestellungen, die eingehen, während der Tab"
+" offen ist, ihre Nummern behalten. Ist nach dem Öffnen des Tabs eine "
+"Bestellung eingegangen, wird eine geänderte Nummer nicht gespeichert, und"
+" Sie werden gebeten, sie erneut zu prüfen. Eine Nummer wird abgewiesen, "
+"wenn die nächste Bestellnummer, die sich aus ihr ergibt, bereits zu einer"
+" Bestellung gehört; um wieder bei 1 zu beginnen, z. B. in einem neuen "
+"Jahr, ändern Sie auch das Format (``2027-%05d``)."
+
+msgid "Format"
+msgstr "Format"
+
+#, python-format
+msgid ""
+"The format of the order number. ``%d`` stands for the number, ``%04d`` "
+"for the number with at least four digits, e.g. ``ACME-%04d`` gives "
+"``ACME-0001``. A format without exactly one such placeholder is refused."
+msgstr ""
+"Das Format der Bestellnummer. ``%d`` steht für die Nummer, ``%04d`` für "
+"die Nummer mit mindestens vier Ziffern; zum Beispiel ergibt ``ACME-%04d``"
+" ``ACME-0001``. Ein Format ohne genau einen solchen Platzhalter wird "
+"abgewiesen."
+
+msgid "SEO tab"
+msgstr "Tab SEO"
+
+msgid "The SEO tab of the preferences"
+msgstr "Der Tab SEO der Shop-Einstellungen"
+
+msgid "This tab is used to optimize the start page for search engines."
+msgstr "In diesem Tab optimieren Sie die Startseite für Suchmaschinen."
+
+msgid "Meta title"
+msgstr "Meta Title"
+
+msgid ""
+"Displayed in the title tag of the start page. The default is ``<name>``, "
+"the name of the shop."
+msgstr ""
+"Wird im Title-Tag der Startseite angezeigt. Standard ist ``<name>``, der "
+"Name des Shops."
+
+msgid "Meta description"
+msgstr "Meta Description"
+
+msgid "Displayed in the meta description tag of the start page."
+msgstr "Wird im Meta-Description-Tag der Startseite angezeigt."
+
+msgid "Meta keywords"
+msgstr "Meta Keywords"
+
+msgid "Displayed in the meta keywords tag of the start page."
+msgstr "Wird im Meta-Keywords-Tag der Startseite angezeigt."
+
+msgid "Portlets tab"
+msgstr "Tab Portlets"
+
+msgid "The Portlets tab of the preferences"
+msgstr "Der Tab Portlets der Shop-Einstellungen"
+
+msgid ""
+"This tab is used to assign :term:`portlets` to the shop. Categories, "
+"products and pages inherit them unless they block them."
+msgstr ""
+"In diesem Tab ordnen Sie dem Shop :term:`Portlets <portlets>` zu. "
+"Kategorien, Produkte und Seiten erben sie, sofern sie sie nicht "
+"blockieren."
+
+msgid ""
+"To add, edit, delete and sort portlets see :ref:`Managing portlets "
+"<portlets_concepts_manage>`."
+msgstr ""
+"Wie Sie Portlets hinzufügen, bearbeiten, löschen und sortieren, steht "
+"unter :ref:`Portlets verwalten <portlets_concepts_manage>`."
+
+msgid "Units tab"
+msgstr "Tab Einheiten"
+
+msgid ""
+"This tab holds the units of the shop, such as ``pcs.``, ``Paket``, ``qm``"
+" or ``lfm``. The product forms offer them, in the order of this list, for"
+" the price unit, the quantity field unit, the packing unit and the base "
+"price unit of a product."
+msgstr ""
+"Dieser Tab enthält die Einheiten des Shops, z. B. ``Stk.``, ``Paket``, "
+"``qm`` oder ``lfm``. Die Produktformulare bieten sie in der Reihenfolge "
+"dieser Liste für die Preiseinheit, die Einheit des Anzahlfelds, die "
+"Verpackungseinheit und die Grundpreiseinheit eines Produkts an."
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid ""
+"Type the name into the empty field below the list and click ``Add`` (or "
+"press Enter). The new unit appears at the end of the list, marked "
+"``New``."
+msgstr ""
+"Geben Sie den Namen in das leere Feld unter der Liste ein und klicken Sie"
+" auf ``Hinzufügen`` (oder drücken Sie die Eingabetaste). Die neue Einheit"
+" erscheint am Ende der Liste, markiert mit ``Neu``."
+
+msgid "Rename"
+msgstr "Umbenennen"
+
+msgid ""
+"Change the name in its field. Saving renames the unit in all products "
+"that use it as well."
+msgstr ""
+"Ändern Sie den Namen in seinem Feld. Beim Speichern wird die Einheit auch"
+" in allen Produkten umbenannt, die sie verwenden."
+
+msgid "Reorder"
+msgstr "Sortieren"
+
+msgid ""
+"Drag a unit by its handle to another place, or focus the handle and press"
+" Alt+Arrow up or down."
+msgstr ""
+"Ziehen Sie eine Einheit an ihrem Griff an eine andere Stelle, oder setzen"
+" Sie den Fokus auf den Griff und drücken Sie Alt+Pfeil nach oben oder "
+"unten."
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid ""
+"Click the trash button of a unit; it is marked ``Will be removed`` until "
+"you click the button again. A unit that products still use cannot be "
+"deleted: saving is refused with the number of these products, and nothing"
+" is changed. Choose another unit for these products first."
+msgstr ""
+"Klicken Sie auf den Papierkorb einer Einheit; sie ist dann mit ``Wird "
+"entfernt`` markiert, bis Sie den Knopf erneut klicken. Eine Einheit, die "
+"noch Produkte verwenden, kann nicht gelöscht werden: Das Speichern wird "
+"mit der Anzahl dieser Produkte abgelehnt, und nichts wird geändert. "
+"Wählen Sie für diese Produkte zuerst eine andere Einheit."
+
+msgid ""
+"``Save`` stores all changes of the list at once; ``Cancel`` discards "
+"them. Each name can be used only once and can have at most 20 characters."
+msgstr ""
+"``Speichern`` speichert alle Änderungen der Liste auf einmal; "
+"``Abbrechen`` verwirft sie. Jeder Name darf nur einmal vorkommen und "
+"höchstens 20 Zeichen lang sein."
+
+msgid ""
+"A product keeps a unit that is no longer in the list: its form still "
+"shows it, and saving the product does not remove it."
+msgstr ""
+"Ein Produkt behält eine Einheit, die nicht mehr in der Liste steht: Sein "
+"Formular zeigt sie weiterhin an, und das Speichern des Produkts entfernt "
+"sie nicht."
+
+#~ msgid "Price Calculator"
+#~ msgstr "Preiskalkulator"
+
+#~ msgid "Delivery Time"
+#~ msgstr "Lieferzeit"
+
+#~ msgid "The number of the last order. The next order gets this number plus one."
+#~ msgstr ""
+#~ "Die Nummer der letzten Bestellung. Die"
+#~ " nächste Bestellung erhält diese Nummer "
+#~ "plus eins."
+
+#~ msgid ""
+#~ "The number of the last order. The"
+#~ " next order gets this number plus "
+#~ "one. Orders placed while the tab "
+#~ "is open keep their numbers: saving "
+#~ "changes this number only when you "
+#~ "edited it, and it cannot be set"
+#~ " lower than the number of the "
+#~ "last order."
+#~ msgstr ""
+#~ "Die Nummer der letzten Bestellung. Die"
+#~ " nächste Bestellung erhält diese Nummer "
+#~ "plus eins. Bestellungen, die eingehen, "
+#~ "während der Tab offen ist, behalten "
+#~ "ihre Nummern: Beim Speichern ändert sich"
+#~ " diese Nummer nur, wenn Sie sie "
+#~ "bearbeitet haben, und sie kann nicht "
+#~ "kleiner als die Nummer der letzten "
+#~ "Bestellung werden."
+
