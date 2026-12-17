@@ -23,6 +23,7 @@ python sandbox\manage.py lfs_seed
 python sandbox\manage.py createsuperuser
 
 # Server Run:
+.\lfs_env\Scripts\activate
 python sandbox\manage.py runserver 127.0.0.1:8042
 
 # Browser-এ গিয়ে, Shop-এ প্রবেশ করুন:
