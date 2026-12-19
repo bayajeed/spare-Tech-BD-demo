@@ -29,6 +29,7 @@ python sandbox\manage.py runserver 127.0.0.1:8042
 # Browser-এ গিয়ে, Shop-এ প্রবেশ করুন:
 Shop: http://127.0.0.1:8042/
 Management: http://127.0.0.1:8042/manage/
+Management: http://127.0.0.1:8042/admin/
 
 ==========
 django-lfs

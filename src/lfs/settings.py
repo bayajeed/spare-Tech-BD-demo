@@ -150,7 +150,7 @@ DEFAULTS: dict[str, Any] = {
     "LFS_PAYMENT_METHOD_PROCESSORS": [],
     # Shop
     "LFS_COOKIE_CONSENT": False,
-    "LFS_CURRENCY": "EUR",
+    "LFS_CURRENCY": "BDT",
     "LFS_IS_LOCAL": False,
     "LFS_SITEMAPS": {},
     # Plug-ins and the rest

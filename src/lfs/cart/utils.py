@@ -39,7 +39,7 @@ def cart_items_to_tracking_snapshot(request, cart_items) -> dict | None:
             }
         )
     return {
-        "currency": "EUR",
+        "currency": "BDT",
         "value": total,
         "line_items": line_items,
     }

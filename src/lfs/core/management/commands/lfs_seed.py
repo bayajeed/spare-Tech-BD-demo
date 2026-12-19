@@ -327,7 +327,7 @@ PAGES = [
     (
         "Shipping",
         "versandkosten",
-        f"<p>Standard shipping costs 4.90 EUR. Use the voucher code <strong>{VOUCHER}</strong>"
+        f"<p>Standard shipping costs 100 BDT. Use the voucher code <strong>{VOUCHER}</strong>"
         " for 10 % off your first order.</p>",
     ),
 ]

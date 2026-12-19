@@ -40,7 +40,7 @@ def order_to_tracking_snapshot(order):
 
     return {
         "order_id": order_id,
-        "currency": "EUR",
+        "currency": "BDT",
         "value": order.price,
         "tax": order.tax,
         "shipping": order.shipping_price,

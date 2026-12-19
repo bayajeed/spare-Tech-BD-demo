@@ -191,7 +191,7 @@ def product_group_json(context, product):
         entry["offers"] = {
             "@type": "Offer",
             "url": url,
-            "priceCurrency": "EUR",
+            "priceCurrency": "BDT",
             "price": f"{price:.2f}",
             "availability": f"https://schema.org/{'InStock' if variant.is_deliverable() else 'OutOfStock'}",
         }

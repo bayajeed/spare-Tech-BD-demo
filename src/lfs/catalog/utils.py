@@ -72,7 +72,7 @@ def product_to_tracking_snapshot(request, product) -> dict | None:
         }
     ]
     return {
-        "currency": "EUR",
+        "currency": "BDT",
         "value": price,
         "line_items": line_items,
     }
@@ -127,7 +127,7 @@ def item_list_to_tracking_snapshot(request, products, *, list_id: str, list_name
     return {
         "list_id": list_id,
         "list_name": list_name,
-        "currency": "EUR",
+        "currency": "BDT",
         "value": total,
         "line_items": line_items,
     }
