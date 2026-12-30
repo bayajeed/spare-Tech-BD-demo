@@ -47,15 +47,16 @@ class AddressManagement(object):
         """
         if self.address is None:
             return {}
-        else:
-            return {
-                "line1": self.address.line1,
-                "line2": self.address.line2,
-                "city": self.address.city,
-                "state": self.address.state,
-                "code": self.address.zip_code,
-                "country": self.address.country.code.upper(),
-            }
+        values = {
+            "line1": self.address.line1,
+            "line2": self.address.line2,
+            "city": self.address.city,
+            "state": self.address.state,
+            "code": self.address.zip_code,
+        }
+        if self.address.country_id:
+            values["country"] = self.address.country.code.upper()
+        return values
 
     def get_form_model(self):
         """
@@ -77,17 +78,35 @@ class AddressManagement(object):
         else:
             return shop.shipping_countries.all()
 
+    def get_country_iso(self, request=None):
+        """Return the address country, shop default, or first available country."""
+        countries = self.get_countries(request)
+        if self.address and self.address.country_id:
+            if countries.filter(pk=self.address.country_id).exists():
+                return self.address.country.code.upper()
+
+        shop = lfs.core.utils.get_default_shop(request)
+        if shop.default_country_id and countries.filter(pk=shop.default_country_id).exists():
+            return shop.default_country.code.upper()
+
+        country = countries.first()
+        if country is None:
+            raise ValueError(f"No {self.type} countries are configured for the shop.")
+        return country.code.upper()
+
     def render(self, request, country_iso=None):
         """
         Renders the postal and the additional address form.
         """
         if country_iso is None:
-            country_iso = self.address.country.code.upper()
+            country_iso = self.get_country_iso(request)
         if self.data:
-            country_iso = self.data.get("%s-country" % self.type, country_iso)
+            country_iso = self.data.get("%s-country" % self.type) or country_iso
 
         form_model = form_factory(country_iso)
-        postal_form = form_model(initial=self.get_address_as_dict(), data=self.data, prefix=self.type)
+        initial = self.get_address_as_dict()
+        initial.setdefault("country", country_iso)
+        postal_form = form_model(initial=initial, data=self.data, prefix=self.type)
 
         countries = self.get_countries(request)
         postal_form.fields["country"].choices = [(c.code.upper(), c.name) for c in countries]
@@ -113,9 +132,10 @@ class AddressManagement(object):
         ships to (by the type of the address).
         """
         if self.data:
-            form_model = form_factory(self.data.get("%s-country" % self.type, self.address.country.code.upper()))
+            country_iso = self.data.get("%s-country" % self.type) or self.get_country_iso()
         else:
-            form_model = form_factory(self.address.country.code.upper())
+            country_iso = self.get_country_iso()
+        form_model = form_factory(country_iso)
         postal_form = form_model(data=self.data, initial=self.get_address_as_dict(), prefix=self.type)
         # Only the countries the shop serves for this type, as offered by render; a forged one is refused.
         postal_form.fields["country"].choices = [(c.code.upper(), c.name) for c in self.get_countries(None)]
@@ -130,7 +150,7 @@ class AddressManagement(object):
         Returns True if the stored address passes the same forms as is_valid, i.e. the customer has entered it in
         the checkout's addresses step; False for a missing address or one with a required field left empty.
         """
-        if self.address is None:
+        if self.address is None or self.address.country_id is None:
             return False
         data = {**model_to_dict(self.address), **self.get_address_as_dict()}
         postal_form = form_factory(data["country"])(data=data)

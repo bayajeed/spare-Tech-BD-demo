@@ -46,6 +46,44 @@ def test_the_postal_form_follows_the_country_and_offers_the_shops_countries(requ
     assert 'value="NL"' in AddressManagement(customer, address("de"), "shipping").render(request)
 
 
+def test_a_null_address_country_uses_the_shop_default_country(request_, shop):
+    customer = Customer.objects.create()
+    bangladesh = Country.objects.create(code="bd", name="Bangladesh")
+    shop.default_country = None
+    shop.save(update_fields=["default_country"])
+    shop.invoice_countries.set([bangladesh])
+    shop.shipping_countries.set([bangladesh])
+    address_without_country = Address.objects.create(firstname="Jane", lastname="Doe", city="Dhaka")
+
+    html = AddressManagement(customer, address_without_country, "invoice").render(request_)
+
+    assert 'value="BD" selected' in html
+
+
+def test_validating_a_new_address_does_not_require_an_existing_country(shop):
+    customer = Customer.objects.create()
+    bangladesh = Country.objects.create(code="bd", name="Bangladesh")
+    shop.invoice_countries.set([bangladesh])
+    shop.shipping_countries.set([bangladesh])
+    data = {
+        "shipping-firstname": "Jane",
+        "shipping-lastname": "Doe",
+        "shipping-line1": "House 1",
+        "shipping-city": "Dhaka",
+        "shipping-code": "1200",
+        "shipping-country": "BD",
+    }
+
+    assert AddressManagement(customer, None, "shipping", data).is_valid()
+
+
+def test_an_address_without_a_country_is_incomplete(shop):
+    customer = Customer.objects.create()
+    address_without_country = Address.objects.create(firstname="Jane", lastname="Doe", city="Dhaka")
+
+    assert not AddressManagement(customer, address_without_country, "shipping").is_complete()
+
+
 @pytest.mark.parametrize(
     "missing, valid", [("invoice-phone", False), ("invoice-email", False), ("shipping-phone", True)]
 )
