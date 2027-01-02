@@ -6,6 +6,8 @@ HISTORY
 
 Changed
 
+* The storefront has a top bar above the shop name. It scrolls away while the category navigation stays at the top on
+  desktop and mobile; the current category stays highlighted.
 * The cookie banner asks again when the shop offers a category of cookies (analytics, advertising) the visitor has
   not decided on, for example after an add-on with an advertising provider was installed. The settings dialog shows
   the visitor's earlier decisions, which stay in force until they choose again. Visitors whose categories are

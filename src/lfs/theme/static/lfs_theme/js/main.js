@@ -366,37 +366,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('[data-product-list].is-sorting')?.classList.remove('is-sorting');
     });
 
-    // Below the desktop menu the header moves away while scrolling down and comes back when scrolling up (see
-    // _header.scss). It stays while the menu is open or something in it has the focus (typing a search).
-    const header = document.getElementById('header');
-    const narrow = window.matchMedia('(max-width: 991.98px)');
-    if (header) {
-        let lastY = window.scrollY;
-        let ticking = false;
-        const setHeight = () => header.style.setProperty('--header-height', `${header.offsetHeight}px`);
-        const update = () => {
-            ticking = false;
-            const y = window.scrollY;
-            const busy = document.body.classList.contains('mobile-nav-is-toggled') || header.contains(document.activeElement);
-            if (!narrow.matches || busy || y <= header.offsetHeight) {
-                header.classList.remove('header-hidden');
-            } else if (y > lastY + 4) {
-                header.classList.add('header-hidden');
-            } else if (y < lastY - 4) {
-                header.classList.remove('header-hidden');
-            }
-            if (Math.abs(y - lastY) > 4) lastY = y;
-        };
-        setHeight();
-        window.addEventListener('resize', setHeight);
-        window.addEventListener('scroll', () => {
-            if (!ticking) {
-                ticking = true;
-                window.requestAnimationFrame(update);
-            }
-        }, { passive: true });
-    }
-
     // Breadcrumbs on phones: one line to swipe; fade out the edge on the side where the trail goes on.
     const trail = document.querySelector('#breadcrumbs ul.breadcrumbs');
     if (trail) {

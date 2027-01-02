@@ -163,6 +163,14 @@ in a ``<noscript>`` instead.
 again, with ``unsubscribe_url``) and ``lfs/mail/back_in_stock_mail.html`` and ``.txt`` (with ``product_url``),
 all with ``product_name``, the product's name as the shop shows it (a variant with its properties).
 
+Top bar and sticky navigation
+=============================
+
+``lfs/base.html`` places the top bar above the shop header. It shows "Welcome to" and the shop's name by default;
+override the ``topbar_content`` block in your theme's copy of ``lfs/base.html`` to show other text or links. The top
+bar and the shop-name/search row scroll away. The navigation below them stays at the top on desktop and mobile.
+The current category remains marked active while the navigation is sticky.
+
 Requests of the scripts
 =======================
 

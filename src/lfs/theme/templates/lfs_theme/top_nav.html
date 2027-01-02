@@ -1,8 +1,9 @@
 {% load i18n %}
-{# Desktop: top-level categories with a dropdown of their children. Mobile: a drawer opened by the menu button next to the cart (lfs/base.html), whose levels main.js loads from mobile_menu_url. #}
+{# Desktop: top-level categories with a dropdown of their children. Mobile: a drawer opened by the sticky menu button (lfs/base.html), whose levels main.js loads from mobile_menu_url. #}
 <nav class="desktop-nav" aria-label="{% trans 'Main navigation' %}">
     {% for category in categories %}
         <a href="{{ category.url }}" class="desktop-nav-item{% if category.id in current_ids %} active{% endif %}"
+           {% if category.id in current_ids %}aria-current="page"{% endif %}
            {% if category.children %}data-dropdown="dropdown-{{ category.id }}" aria-haspopup="true"{% endif %}>
             {{ category.name }}
         </a>
@@ -16,11 +17,11 @@
                 <div class="row desktop-dropdown-content">
                     {% for child in category.children %}
                         <div class="col-4 pb-4">
-                            <a class="desktop-nav-item-level-2{% if child.id in current_ids %} active{% endif %}" href="{{ child.url }}">
+                            <a class="desktop-nav-item-level-2{% if child.id in current_ids %} active{% endif %}" href="{{ child.url }}"{% if child.id in current_ids %} aria-current="page"{% endif %}>
                                 {{ child.name }}
                             </a>
                             {% for grandchild in child.children %}
-                                <a class="desktop-nav-item-level-3{% if grandchild.id in current_ids %} active{% endif %}" href="{{ grandchild.url }}">
+                                <a class="desktop-nav-item-level-3{% if grandchild.id in current_ids %} active{% endif %}" href="{{ grandchild.url }}"{% if grandchild.id in current_ids %} aria-current="page"{% endif %}>
                                     {{ grandchild.name }}
                                 </a>
                             {% endfor %}

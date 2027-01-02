@@ -31,6 +31,14 @@ def test_header_shows_the_shop_name_also_when_the_shop_has_a_logo(client, shop):
     assert "logo" not in header
 
 
+def test_topbar_scrolls_before_the_sticky_navigation(client, shop):
+    html = client.get(reverse("lfs_shop_view")).content.decode()
+
+    assert html.index('id="topbar"') < html.index('id="header"') < html.index('id="sticky-navigation"')
+    sticky_navigation = html[html.index('id="sticky-navigation"') :]
+    assert 'class="mobile-nav-toggle-btn"' in sticky_navigation
+
+
 def test_cart_badge_is_hidden_while_the_cart_is_empty(client, shop):
     html = client.get(reverse("lfs_shop_view")).content.decode()
     assert re.search(r'<span id="cart-items-count" class="[^"]*\bcart-items-count\b[^"]*" hidden>', html)
@@ -97,13 +105,15 @@ def _header_band(html: str) -> str:
     return html[start : html.index('<div class="header-actions">', start)]
 
 
-def test_menu_button_and_search_field_share_the_band_below_the_logo(client, shop):
-    """Below the desktop menu the band fills the space the menu leaves; the menu script binds the only button."""
+def test_search_field_stays_below_the_logo_and_menu_button_stays_sticky(client, shop):
+    """The search keeps its own row below the shop header; the mobile menu button stays in the sticky navigation."""
     html = client.get(reverse("lfs_shop_view")).content.decode()
 
     band = _header_band(html)
-    assert band.index('class="mobile-nav-toggle-btn"') < band.index('role="search"')
-    assert "<span>Categories</span>" in band
+    sticky_navigation = html[html.index('id="sticky-navigation"') :]
+    assert 'role="search"' in band
+    assert 'class="mobile-nav-toggle-btn"' in sticky_navigation
+    assert "<span>Categories</span>" in sticky_navigation
     assert html.count('class="mobile-nav-toggle-btn"') == 1
 
 

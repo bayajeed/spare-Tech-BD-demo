@@ -1,7 +1,18 @@
 @use "colors" as *;
 @use "breakpoints" as *;
 
-// Header bar: shop name, search field, and the icons for search, account, cart, and menu.
+// Header bar: shop name, search field, and the icons for search, account, and cart.
+#topbar {
+  background-color: $theme-dark;
+  color: white;
+  font-size: 0.875rem;
+  padding: 0.4rem 0;
+}
+
+.topbar-content {
+  min-height: 1.5rem;
+}
+
 #header {
   background-color: white;
   color: $theme-dark;
@@ -62,8 +73,7 @@
   }
 }
 
-// Menu button and search field. On wide screens they sit in the header bar as if the band were not there;
-// below the desktop menu the band becomes a sand-coloured row of its own, where the desktop menu would be.
+// On wide screens the search field sits in the header bar; on narrow screens it gets its own row.
 .header-band {
   display: contents;
 }
@@ -79,7 +89,7 @@
     order: 3;
     flex: 0 0 100%;
     align-items: center;
-    gap: 1rem;
+    gap: 0;
     margin-top: 12px;
     padding: 10px 0;
     background-color: $theme-sand;
@@ -89,15 +99,6 @@
     .search-form {
       flex: 1 1 auto;
     }
-  }
-
-  #header .mobile-nav-toggle-btn {
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    white-space: nowrap;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
   }
 
   .header-band .search-form .form-control,
@@ -126,8 +127,7 @@
 // Every icon (search, account, cart, menu) as its own centred box, so they line up whatever their size.
 .header-actions > a,
 .header-actions > .dropdown,
-.header-actions > .dropdown > a,
-.header-actions > .mobile-nav-toggle-btn {
+.header-actions > .dropdown > a {
   display: inline-flex;
   align-items: center;
   line-height: 1;
@@ -179,26 +179,4 @@
 // The person icon opens the account menu (my account, manage, logout); no caret next to the icon.
 .account-menu .dropdown-toggle::after {
   display: none;
-}
-
-// Below the desktop menu the header sticks to the top: it moves away while scrolling down and comes back on the
-// first scroll up, with the menu button and the search field (main.js sets header-hidden). "top", not a
-// transform: a transform would make the header the box of the fixed mobile menu inside it.
-@include down(lg) {
-  #header {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-    transition: top 0.25s ease;
-  }
-
-  #header.header-hidden {
-    top: calc(-1 * var(--header-height, 200px));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #header {
-    transition: none;
-  }
 }

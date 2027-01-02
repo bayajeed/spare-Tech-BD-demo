@@ -2,8 +2,15 @@
 @use "breakpoints" as *;
 
 /* Mobile Menu */
-// The menu button sits in the header next to the cart and is shown only where the desktop menu is hidden.
-#header .mobile-nav-toggle-btn {
+// Keep the navigation row at the top after the shop header has scrolled away.
+#sticky-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: $theme-sand;
+}
+
+#sticky-navigation .mobile-nav-toggle-btn {
   display: none;
   background: none;
   border: none;
@@ -12,6 +19,10 @@
   font-size: inherit;
   line-height: 1;
   cursor: pointer;
+}
+
+.mobile-sticky-nav {
+  display: none;
 }
 
 // The list glyph is drawn thinner and smaller than the search, person, and cart icons.
@@ -182,11 +193,7 @@
   flex-wrap: wrap;
   gap: 0 1.75rem;
   padding-top: 12px;
-  margin-top: 12px;
-  // The band spans the full window width although the menu sits in the container.
-  background-color: $theme-sand;
-  box-shadow: 0 0 0 100vmax $theme-sand;
-  clip-path: inset(0 -100vmax);
+  margin-top: 0;
 }
 
 .desktop-nav-item {
@@ -199,9 +206,9 @@
   white-space: nowrap;
 }
 
-#header .desktop-nav-item.active,
-#header .desktop-nav-item:hover,
-#header .desktop-nav-item.is-open {
+#sticky-navigation .desktop-nav-item.active,
+#sticky-navigation .desktop-nav-item:hover,
+#sticky-navigation .desktop-nav-item.is-open {
   border-bottom-color: $theme-primary;
 }
 
@@ -242,23 +249,23 @@
   flex-wrap: wrap;
 }
 
-#header a.desktop-nav-item-level-2 {
+#sticky-navigation a.desktop-nav-item-level-2 {
   font-size: 1.1em;
   display: block;
   color: $theme-dark;
 }
 
-#header a.desktop-nav-item-level-3 {
+#sticky-navigation a.desktop-nav-item-level-3 {
   display: block;
   color: $theme-muted;
   font-size: 0.85em;
 }
 
-// After the base colours and with #header, so hover and the active category win over them.
-#header a.desktop-nav-item-level-2.active,
-#header a.desktop-nav-item-level-3.active,
-#header a.desktop-nav-item-level-2:hover,
-#header a.desktop-nav-item-level-3:hover {
+// After the base colours, so hover and the active category win over them.
+#sticky-navigation a.desktop-nav-item-level-2.active,
+#sticky-navigation a.desktop-nav-item-level-3.active,
+#sticky-navigation a.desktop-nav-item-level-2:hover,
+#sticky-navigation a.desktop-nav-item-level-3:hover {
   color: $theme-primary-on-sand;
 }
 
@@ -268,8 +275,20 @@ a.desktop-nav-item-level-3.active {
 }
 
 @include down(lg) {
-  #header .mobile-nav-toggle-btn {
+  .mobile-sticky-nav {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  #sticky-navigation .mobile-nav-toggle-btn {
     display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
   }
 
   .desktop-nav {
