@@ -28,6 +28,10 @@
   }
 }
 
+#header .account-menu .dropdown-menu.show {
+  z-index: 1030;
+}
+
 .header-bar {
   display: flex;
   align-items: center;
